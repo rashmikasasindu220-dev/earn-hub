@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Earn Craft පාලක පුවරුව</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="admin-body">
+  <header class="site-header">
+    <nav class="nav-wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">EC</span>
+        <span class="brand-text"><strong>Earn Craft</strong><small>පාලක පුවරුව</small></span>
+      </a>
+      <div class="nav-links active" style="position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;background:transparent;padding:0;display:flex;">
+        <a href="index.html">Website වෙත යන්න</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="admin-main">
+    <section class="container">
+      <div class="admin-login" id="adminLoginBox">
+        <div class="section-title center">
+          <p>පාලක පිවිසුම</p>
+          <h2>Admin Panel</h2>
+          <span>Earn Craft සහ Earn Money sections දෙක වෙන වෙනම කළමනාකරණය කරන්න.</span>
+        </div>
+        <form class="admin-form" id="adminLoginForm">
+          <label>Admin ඊමේල් ලිපිනය<input type="email" id="adminEmail" value="admin@earncraft.lk" required /></label>
+          <label>Admin Code<input type="password" id="adminCode" value="1234" required /></label>
+          <button class="btn primary full" type="submit">පාලක පුවරුවට පිවිසෙන්න</button>
+          <p class="form-note" id="adminLoginMsg"></p>
+        </form>
+      </div>
+
+      <div class="admin-panel" id="adminPanel">
+        <div class="admin-top">
+          <div>
+            <p class="eyebrow" style="color:#064e3b;background:#eafff6;border-color:#b9f6dd;"><span></span> Demo LocalStorage Admin</p>
+            <h1>Earn Craft පාලක පුවරුව</h1>
+          </div>
+          <div class="admin-actions">
+            <button class="ghost-btn" id="adminLogout">ඉවත් වන්න</button>
+            <a class="btn secondary" href="index.html">Website බලන්න</a>
+          </div>
+        </div>
+
+        <div class="stat-admin" id="adminStats"></div>
+
+        <div class="admin-tabs">
+          <button class="admin-tab active" data-panel="craftPanel">Earn Craft වීඩියෝ අංශය</button>
+          <button class="admin-tab" data-panel="hubPanel">Earn Money Lifetime අංශය</button>
+          <button class="admin-tab" data-panel="settingsPanel">උපදෙස් සහ Settings</button>
+        </div>
+
+        <section class="admin-section active" id="craftPanel">
+          <div class="section-title">
+            <p>Section 01</p>
+            <h2>Earn Craft වීඩියෝ මිලදී ගැනීම් / ඉල්ලීම්</h2>
+            <span>මෙය video-by-video access system එකකි. Earn Money lifetime access සමඟ සම්බන්ධ නොවේ.</span>
+          </div>
+          <div class="admin-grid">
+            <aside>
+              <div class="admin-card">
+                <h3>Earn Craft වීඩියෝ එකතු කරන්න</h3>
+                <form class="admin-form" id="addCraftVideoForm">
+                  <label>වීඩියෝ නම<input id="craftVideoTitle" required placeholder="උදා: Data Entry පාඩම" /></label>
+                  <label>විස්තරය<textarea id="craftVideoDesc" required rows="4" placeholder="කෙටි විස්තරය"></textarea></label>
+                  <label>මිල<input id="craftVideoPrice" required placeholder="උදා: LKR 1,500" /></label>
+                  <label>මට්ටම<input id="craftVideoLevel" required placeholder="උදා: මූලික" /></label>
+                  <button class="btn primary full" type="submit">වීඩියෝව සුරකින්න</button>
+                </form>
+              </div>
+              <div class="admin-card">
+                <h3>Earn Craft users</h3>
+                <div class="admin-list" id="craftUsersList"></div>
+              </div>
+            </aside>
+            <div>
+              <div class="admin-card">
+                <h3>වීඩියෝ ඉල්ලීම්</h3>
+                <div class="admin-list" id="craftRequestsList"></div>
+              </div>
+              <div class="admin-card">
+                <h3>වීඩියෝ ලැයිස්තුව</h3>
+                <div class="admin-list" id="craftVideosList"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="admin-section" id="hubPanel">
+          <div class="section-title">
+            <p>Section 02</p>
+            <h2>Earn Money Lifetime Access + Earn Money Videos + Micro Jobs</h2>
+            <span>මෙය Earn Money සඳහාම වෙනම login සහිත system එකකි. එක් ගෙවීමකින් ජීවිත කාලීන access approve කළ හැක.</span>
+          </div>
+          <div class="admin-grid">
+            <aside>
+              <div class="admin-card">
+                <h3>Earn Money වීඩියෝ upload කරන්න</h3>
+                <form class="admin-form" id="addHubVideoForm">
+                  <label>Earn Money වීඩියෝ නම<input id="hubVideoTitle" required placeholder="උදා: Micro Jobs Guide" /></label>
+                  <label>විස්තරය<textarea id="hubVideoDesc" required rows="4" placeholder="කෙටි විස්තරය"></textarea></label>
+                  <label>මට්ටම<input id="hubVideoLevel" required placeholder="උදා: Earn Money Member" /></label>
+                  <button class="btn hub full" type="submit">Earn Money වීඩියෝව සුරකින්න</button>
+                </form>
+              </div>
+              <div class="admin-card">
+                <h3>කුඩා වැඩ එකතු කරන්න</h3>
+                <form class="admin-form" id="addJobForm">
+                  <label>වැඩ නම<input id="jobTitle" required placeholder="උදා: Caption Writing" /></label>
+                  <label>විස්තරය<textarea id="jobDesc" required rows="4" placeholder="වැඩ විස්තරය"></textarea></label>
+                  <label>Skill<input id="jobSkill" required placeholder="උදා: Content" /></label>
+                  <label>ගෙවීම්/සටහන<input id="jobPay" required placeholder="උදා: LKR XXXX" /></label>
+                  <button class="btn hub-outline full" type="submit">කුඩා වැඩ සුරකින්න</button>
+                </form>
+              </div>
+              <div class="admin-card">
+                <h3>Earn Money users</h3>
+                <div class="admin-list" id="hubUsersList"></div>
+              </div>
+            </aside>
+            <div>
+              <div class="admin-card">
+                <h3>Lifetime Access ඉල්ලීම්</h3>
+                <div class="admin-list" id="hubRequestsList"></div>
+              </div>
+              <div class="admin-card">
+                <h3>Earn Money වීඩියෝ</h3>
+                <div class="admin-list" id="hubVideosList"></div>
+              </div>
+              <div class="admin-card">
+                <h3>Micro Jobs / කුඩා වැඩ</h3>
+                <div class="admin-list" id="jobsList"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="admin-section" id="settingsPanel">
+          <div class="admin-grid">
+            <div class="admin-card">
+              <h2>භාවිත උපදෙස්</h2>
+              <p><b>Earn Craft:</b> customer වෙනම ලියාපදිංචි වී video එකින් එක access request කරයි. Admin මෙතැනින් approve/reject කරයි.</p>
+              <p><b>Earn Money:</b> customer වෙනම ලියාපදිංචි වී lifetime access request කරයි. Admin approve කළ පසු Earn Money videos සහ micro jobs customer dashboard එකේ unlock වේ.</p>
+              <p><b>WhatsApp:</b> සියලු payment/confirmation messages demo ලෙස 0762041031 වෙත යවයි.</p>
+              <p><b>වැදගත්:</b> මෙය static demo එකකි. සැබෑ paid video system එකකට secure backend, database, user authentication සහ protected video storage අවශ්‍ය වේ.</p>
+            </div>
+            <div class="admin-card danger-zone">
+              <h2>Demo data reset</h2>
+              <p>මෙම button එක localStorage demo data මකයි. Website refresh කිරීමෙන් default videos/jobs නැවත seed වේ.</p>
+              <button class="btn primary" id="resetDemo">Demo data reset කරන්න</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>
